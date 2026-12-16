@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record on your phone, transcribe on your PC, for free – Homeword</title>
+<meta name="description" content="Record a lecture or a meeting on your phone, send the file to your PC with Quick Share or LocalSend and transcribe it with Homeword. Free, no transcription app on your phone, nothing uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://homewordapp.github.io/record-on-your-phone/">
+<link rel="alternate" hreflang="en" href="https://homewordapp.github.io/record-on-your-phone/">
+<link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/registrare-col-telefono/">
+<link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/record-on-your-phone/">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Record on your phone, transcribe on your PC, for free">
+<meta property="og:description" content="Record with the phone in your pocket, send the file to your PC and Homeword turns it into text. Free, on Windows, nothing uploaded.">
+<meta property="og:image" content="https://homewordapp.github.io/img/social-card.png">
+<meta property="og:url" content="https://homewordapp.github.io/record-on-your-phone/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@homewordapp">
+<style>
+  html { scroll-padding-top: 80px; }
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #141a2b;
+    --muted: #5a6275;
+    --line: #e3e6ef;
+    --brand: #2563eb;
+    --brand-strong: #1d4ed8;
+    --brand-soft: #e8efff;
+    --hero-from: #1e3fa8;
+    --hero-to: #2f6bea;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1320;
+      --surface: #171c2c;
+      --text: #eef1f8;
+      --muted: #a3abbf;
+      --line: #283048;
+      --brand: #5b8cff;
+      --brand-strong: #7aa2ff;
+      --brand-soft: #1d2a4d;
+      --hero-from: #16286b;
+      --hero-to: #2350b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a { color: var(--brand); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .read { max-width: 720px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.links a:hover { color: var(--text); }
+  @media (max-width: 720px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 1px solid transparent; transition: transform .1s, background .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-light { background: #fff; color: #1d3fa6; }
+  .btn-light:hover { background: #eef3ff; }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-small { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 360px) { header.top .btn-small { display: none; } }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  .crumbs { font-size: 14.5px; color: var(--muted); margin: 28px 0 0; }
+  .crumbs a { color: var(--muted); }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 10px 0 16px; }
+  p.lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--muted); margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .facts li { background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+
+  section { padding: 44px 0 0; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 6px; }
+  .box p { margin: 0 0 10px; }
+  .box p:last-child { margin-bottom: 0; }
+
+  ol.guide { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.guide > li { counter-increment: step; position: relative; padding: 0 0 36px 58px; }
+  ol.guide > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center;
+  }
+  ol.guide > li:not(:last-child)::after {
+    content: ""; position: absolute; left: 19px; top: 48px; bottom: 8px; width: 2px; background: var(--line);
+  }
+  ol.guide h3 { padding-top: 6px; }
+  ol.guide p { margin: 0 0 10px; }
+  ol.guide ul, ol.guide ol { margin: 0 0 10px; padding-left: 20px; }
+  ol.guide li li { margin-bottom: 4px; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  figure { margin: 14px 0 6px; }
+  figure .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(20,30,60,.08); }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .tip { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 15.5px; margin: 8px 0 10px; }
+  .tip p { margin: 0; }
+  @media (max-width: 560px) {
+    ol.guide > li { padding: 0 0 28px 44px; }
+    ol.guide > li::before { width: 32px; height: 32px; font-size: 15px; }
+    ol.guide > li:not(:last-child)::after { display: none; }
+    ol.guide h3 { padding-top: 3px; }
+  }
+  .step-cta { margin: 6px 0 4px; }
+  .updated { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  .final { text-align: center; background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 64px 0; margin-top: 56px; }
+  .final h2 { color: #fff; }
+  .final p { color: rgba(255,255,255,.9); margin: 0 0 28px; }
+  .final .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  ol.guide h4 { font-size: 17px; margin: 18px 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to record on your phone and transcribe on your PC, for free",
+  "description": "Record with your phone's recorder app, send the file to your PC with Quick Share or LocalSend and transcribe it with Homeword. Homeword doesn't upload the audio anywhere.",
+  "inLanguage": "en",
+  "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "value": "0" },
+  "tool": [
+    { "@type": "HowToTool", "name": "Homeword for Windows 10 and 11" },
+    { "@type": "HowToTool", "name": "An Android phone or an iPhone" },
+    { "@type": "HowToTool", "name": "Quick Share for Windows or LocalSend" }
+  ],
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Record on your phone", "text": "Use your phone's recorder app: Recorder on Android, Voice Memos on iPhone. Keep the phone close to whoever is speaking." },
+    { "@type": "HowToStep", "position": 2, "name": "Send the file to your PC", "text": "Share the recording with Quick Share (Android) or LocalSend (iPhone and Android): it lands in your PC's Downloads folder without uploading it to a cloud." },
+    { "@type": "HowToStep", "position": 3, "name": "Transcribe it in Homeword", "text": "Drop the file into Homeword, choose Text and press Transcribe. Or use a watched folder, so every recording that arrives is transcribed by itself." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.png" alt="" width="32" height="32">Homeword</a>
+    <nav class="links">
+      <a href="../#features">Features</a>
+      <a href="../#privacy">Privacy</a>
+      <a href="../#requirements">Requirements</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../it/registrare-col-telefono/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-phone">Get Homeword</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap read">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Homeword</a> › Record on your phone</nav>
+    <h1>Record on your phone, transcribe on your PC, for free</h1>
+    <p class="updated">Updated December 2026</p>
+    <p class="lead">A lecture, a meeting, an interview: record it with the phone in your pocket, send the file to your PC and Homeword turns it into text. You don't need a transcription app on your phone, Homeword doesn't upload the audio anywhere, and there is no limit on length.</p>
+    <ul class="facts">
+      <li>Free</li>
+      <li>Android and iPhone</li>
+      <li>Windows 10 and 11</li>
+      <li>Homeword uploads nothing</li>
+    </ul>
+
+    <section>
+      <h2>Before you start</h2>
+      <div class="box">
+        <ul>
+          <li><strong>Your phone</strong>, with the recorder app it already has: Recorder on Android, Voice Memos on iPhone.</li>
+          <li><strong>A way to send files to your PC</strong>, for free: Quick Share for Android phones, LocalSend for iPhone and Android. Step 2 covers both.</li>
+          <li><strong>Homeword</strong>, free from the Microsoft Store, on a PC with Windows 10 or 11 (64-bit, at least 4 GB of memory).</li>
+        </ul>
+      </div>
+      <p class="step-cta"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-phone">Get Homeword for free</a></p>
+    </section>
+
+    <section>
+      <h2>Step by step</h2>
+      <ol class="guide" role="list">
+        <li>
+          <h3>Record on your phone</h3>
+          <ul>
+            <li><strong>Android</strong>: open the <span class="ui">Recorder</span> app (the name varies a little by brand, for example Voice Recorder) and tap the red button.</li>
+            <li><strong>iPhone</strong>: open <span class="ui">Voice Memos</span> and tap the red button.</li>
+          </ul>
+          <p>Where you put the phone matters more than which phone it is:</p>
+          <ul>
+            <li>place it <strong>close to whoever is speaking</strong>, with the microphone (at the bottom) facing them;</li>
+            <li>rest it on something soft, like a notebook, so it doesn't pick up knocks on the table;</li>
+            <li>turn on <strong>Do Not Disturb</strong> or airplane mode, so a call doesn't interrupt the recording (turn it off again before step 2);</li>
+            <li>for a two-hour lecture, check the battery and the free space: an hour of recording usually takes a few dozen MB.</li>
+          </ul>
+          <div class="tip"><p>Recording other people? Tell them first, and for a lecture ask the lecturer. See also the <a href="#respect">note on respect</a> below.</p></div>
+        </li>
+        <li>
+          <h3>Send the file to your PC</h3>
+          <p>Two free ways to send the file straight from your phone to your PC, without uploading it to a cloud or a website.</p>
+          <h4>With an Android phone: Quick Share</h4>
+          <ol>
+            <li>On the PC, install <strong>Quick Share for Windows</strong> from <a href="https://www.android.com/quick-share/with-windows-pc/">Google's website</a>. It needs 64-bit Windows 10 or 11 with Bluetooth: many desktop PCs don't have it, and it doesn't install on PCs with a Snapdragon (ARM) processor. In those cases, use LocalSend.</li>
+            <li>On the phone, turn on Bluetooth and Wi-Fi, open the recording and tap <span class="ui">Share</span> › <span class="ui">Quick Share</span> (if the app asks what to share, choose the audio), then pick your PC.</li>
+            <li>On the PC, click <span class="ui">Accept</span> if it asks. The file lands in your <span class="ui">Downloads</span> folder.</li>
+          </ol>
+          <h4>With an iPhone (or Android): LocalSend</h4>
+          <ol>
+            <li>AirDrop doesn't work with Windows, which is why you need LocalSend. Install <strong>LocalSend</strong>, free and open source, on both the phone (App Store or Play Store) and the PC (from <a href="https://localsend.org/">LocalSend's website</a> or the Microsoft Store). Phone and PC must be on the same Wi-Fi network.</li>
+            <li>Open LocalSend on the PC, so it's ready to receive. The first time, allow LocalSend on the iPhone to find devices on your local network.</li>
+            <li>On the phone, in Voice Memos, tap the recording, then <span class="ui">···</span> › <span class="ui">Share</span> and choose LocalSend. If it isn't listed, choose <span class="ui">Save to Files</span>, then open LocalSend, tap <span class="ui">File</span> and pick the recording.</li>
+            <li>Pick your PC from the list and accept on the PC. The file lands in your <span class="ui">Downloads</span> folder.</li>
+          </ol>
+          <p>Your phone can't find the PC? See the <a href="#questions">questions</a> below.</p>
+          <div class="tip"><p>Rather not install anything? With an Android phone you can plug in a USB cable, choose <span class="ui">File transfer</span> on the phone and copy the recording in File Explorer (on some phones the folder isn't visible; then use one of the two ways above). Or put it on OneDrive or Google Drive and download it on the PC, but then the audio goes through their servers. Long recordings are usually too big to email.</p></div>
+        </li>
+        <li>
+          <h3>Transcribe it in Homeword</h3>
+          <p>Open Homeword and drag the recording from your Downloads folder anywhere onto the window (or <span class="ui">New transcription</span> › <span class="ui">Choose files</span>). No need to convert it: <strong>.m4a</strong> from iPhones and many Androids, .mp3, .ogg, .wav and more.</p>
+          <p>Under <span class="ui">What do you need?</span> choose <span class="ui">Text</span> and press <span class="ui">Transcribe 1 file</span>. The first time, Homeword downloads the transcription model: you only need the internet for that, then it works offline too.</p>
+          <ul>
+            <li>If several people speak, Homeword tells them apart by itself ("Speaker 1", "Speaker 2"…) and you can then type their names.</li>
+            <li>Names and technical terms from the lecture? Press <span class="ui">Change</span> and type them in <strong>Words to recognise</strong>.</li>
+            <li>If you want the text in Word too, tick <strong>Also create a Word document</strong> under <span class="ui">Change</span> before you transcribe.</li>
+          </ul>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-phone-1-queue-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-phone-1-queue-light.png" width="1398" height="885" loading="lazy" alt="The New transcription page with a phone recording, Residents meeting.m4a, 47 minutes long: Text is chosen and the Transcribe 1 file button is at the bottom"></picture></div>
+            <figcaption>A phone recording (.m4a) ready to transcribe.</figcaption>
+          </figure>
+          <p>The text opens in the app with timestamps: click one to listen from that point, double-click a phrase to correct it, and <span class="ui">Copy</span> puts it all on the clipboard. If you ticked Word, <span class="ui">Export › Open in Word</span> opens it ready to use. More tips for lectures in the <a href="../transcribe-lecture/">guide to transcribing a lecture</a>.</p>
+          <div class="tip"><p>A long lecture? In the <span class="ui">Summary</span> tab press <span class="ui">Make the summary</span>: the summary is made on your PC too. It needs at least 8 GB of memory and, the first time, Homeword asks before downloading its model (about 3 GB).</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="automatic">
+      <h2>Transcribe new recordings automatically</h2>
+      <div class="box">
+        <p>If you record often, every recording you send from the phone can be transcribed as soon as it arrives:</p>
+        <ol>
+          <li>create a folder just for recordings, for example <strong>Documents › From my phone</strong>;</li>
+          <li>in Homeword, choose it under <span class="ui">Settings › Files and folders › Watched folder</span>;</li>
+          <li>in LocalSend's settings, set that folder as the <strong>destination</strong> for received files. With Quick Share files land in Downloads: move them into the folder yourself. Don't choose the whole Downloads folder, or every audio and video file you download would be transcribed.</li>
+        </ol>
+        <p>From then on, every recording that arrives in the folder is transcribed by itself while Homeword is open. Those that arrive while Homeword is closed are transcribed when it opens again.</p>
+      </div>
+      <figure>
+        <div class="frame"><picture><source srcset="../img/en-phone-2-folder-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-phone-2-folder-light.png" width="1290" height="681" loading="lazy" alt="Homeword's settings, Files and folders page: the Watched folder is set to Documents, From my phone, with the Choose and Turn off buttons"></picture></div>
+        <figcaption>The watched folder: whatever arrives in it is transcribed by itself.</figcaption>
+      </figure>
+    </section>
+
+    <section id="respect">
+      <h2>A note on respect</h2>
+      <div class="box">
+        <p>Before you record someone, tell them. For lectures, ask the lecturer: many universities have their own rules. And before you pass the text on, ask the people who spoke.</p>
+        <p>Homeword uploads nothing: the recording and the text stay on your PC and only leave it if you share them.</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2 style="margin-bottom:20px">Frequently asked questions</h2>
+      <details><summary>Is it really free?</summary><p>Yes. Homeword, Quick Share and LocalSend are free. No account for Homeword, no subscription and no limit on minutes.</p></details>
+      <details><summary>Do I need to install Homeword on my phone?</summary><p>No. On the phone you use the recorder app you already have; Homeword does the transcription on the PC. There is no Homeword phone app for now.</p></details>
+      <details><summary>Does the recording go through the internet?</summary><p>With Quick Share and LocalSend the file goes from your phone to your PC without being uploaded to a cloud: LocalSend only uses your Wi-Fi network, Quick Share uses Bluetooth and Wi-Fi. With email, OneDrive or Google Drive it is also kept on their servers. Note that some recorder apps back up to the cloud by themselves (Voice Memos to iCloud, for example); if you don't want that, turn it off in your phone's settings.</p></details>
+      <details><summary>My phone can't find the PC. What do I do?</summary><p>Keep the phone and PC close and switched on, with Bluetooth and Wi-Fi on. With LocalSend they must be on the same Wi-Fi network: the first time, Windows may ask whether LocalSend can use the network, so allow it on private networks (home or office). On guest Wi-Fi or with a VPN on, they sometimes can't see each other. With Quick Share, check on the PC that it is visible to everyone.</p></details>
+      <details><summary>How long can the recording be?</summary><p>There is no limit: even a three-hour lecture. The longer it is, the longer it takes to transcribe; Homeword shows how much time is left and you can keep using the PC meanwhile.</p></details>
+      <details><summary>Do I need to convert the file?</summary><p>No. Homeword opens .m4a, .mp3, .ogg, .wav, .aac and many other audio and video formats.</p></details>
+      <details><summary>Can't my phone transcribe already?</summary><p>Some phones have their own transcription, in some languages. Homeword also gives you, on the PC, the text split by speaker, clickable timestamps, corrections, a summary, Word and PDF, and search across all your recordings.</p></details>
+      <details><summary>Is the text perfect?</summary><p>No: with the phone far away, in a large hall or with a lot of noise there are more mistakes. Move the phone closer to whoever is speaking, type names in Words to recognise and correct with a double-click.</p></details>
+      <details><summary>Does it work on a Mac?</summary><p>No, for now Homeword is for Windows 10 and 11 only.</p></details>
+    </section>
+  </div>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Try Homeword</h2>
+      <p>Free for Windows. Your recordings stay yours.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg>
+          Get it from the Microsoft Store
+        </a>
+        <a class="btn btn-ghost" href="../">See all features</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Homeword</div>
+    <nav>
+      <a href="https://github.com/homewordapp/Homeword-Releases#privacy">Privacy</a>
+      <a href="mailto:homeword.app@outlook.com">Contact</a>
+      <a href="https://x.com/homewordapp">X</a>
+      <a href="https://www.instagram.com/homewordapp/">Instagram</a>
+      <a href="https://www.linkedin.com/company/homewordapp">LinkedIn</a>
+      <a href="https://www.youtube.com/@homewordapp">YouTube</a>
+      <a href="../it/registrare-col-telefono/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
