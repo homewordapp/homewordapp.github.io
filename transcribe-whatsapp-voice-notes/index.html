@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to transcribe WhatsApp voice notes on your PC, for free – Homeword</title>
+<meta name="description" content="Turn WhatsApp voice notes into text on your Windows PC: save them from WhatsApp for Windows or WhatsApp Web and drop them into Homeword. Free, nothing uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/">
+<link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/">
+<link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-vocali-whatsapp/">
+<link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to transcribe WhatsApp voice notes on your PC, for free">
+<meta property="og:description" content="From a WhatsApp voice note to text you can read, copy and keep. Free, on Windows, without uploading the audio.">
+<meta property="og:image" content="https://homewordapp.github.io/img/social-card.png">
+<meta property="og:url" content="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@homewordapp">
+<style>
+  html { scroll-padding-top: 80px; }
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #141a2b;
+    --muted: #5a6275;
+    --line: #e3e6ef;
+    --brand: #2563eb;
+    --brand-strong: #1d4ed8;
+    --brand-soft: #e8efff;
+    --hero-from: #1e3fa8;
+    --hero-to: #2f6bea;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1320;
+      --surface: #171c2c;
+      --text: #eef1f8;
+      --muted: #a3abbf;
+      --line: #283048;
+      --brand: #5b8cff;
+      --brand-strong: #7aa2ff;
+      --brand-soft: #1d2a4d;
+      --hero-from: #16286b;
+      --hero-to: #2350b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a { color: var(--brand); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .read { max-width: 720px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.links a:hover { color: var(--text); }
+  @media (max-width: 720px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 1px solid transparent; transition: transform .1s, background .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-light { background: #fff; color: #1d3fa6; }
+  .btn-light:hover { background: #eef3ff; }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-small { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 360px) { header.top .btn-small { display: none; } }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  .crumbs { font-size: 14.5px; color: var(--muted); margin: 28px 0 0; }
+  .crumbs a { color: var(--muted); }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 10px 0 16px; }
+  p.lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--muted); margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .facts li { background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+
+  section { padding: 44px 0 0; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 6px; }
+  .box p { margin: 0 0 10px; }
+  .box p:last-child { margin-bottom: 0; }
+
+  ol.guide { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.guide > li { counter-increment: step; position: relative; padding: 0 0 36px 58px; }
+  ol.guide > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center;
+  }
+  ol.guide > li:not(:last-child)::after {
+    content: ""; position: absolute; left: 19px; top: 48px; bottom: 8px; width: 2px; background: var(--line);
+  }
+  ol.guide h3 { padding-top: 6px; }
+  ol.guide p { margin: 0 0 10px; }
+  ol.guide ul, ol.guide ol { margin: 0 0 10px; padding-left: 20px; }
+  ol.guide li li { margin-bottom: 4px; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  figure { margin: 14px 0 6px; }
+  figure .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(20,30,60,.08); }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .tip { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 15.5px; margin: 8px 0 10px; }
+  .tip p { margin: 0; }
+  @media (max-width: 560px) {
+    ol.guide > li { padding: 0 0 28px 44px; }
+    ol.guide > li::before { width: 32px; height: 32px; font-size: 15px; }
+    ol.guide > li:not(:last-child)::after { display: none; }
+    ol.guide h3 { padding-top: 3px; }
+  }
+  .step-cta { margin: 6px 0 4px; }
+  .updated { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  .final { text-align: center; background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 64px 0; margin-top: 56px; }
+  .final h2 { color: #fff; }
+  .final p { color: rgba(255,255,255,.9); margin: 0 0 28px; }
+  .final .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to transcribe WhatsApp voice notes on your PC, for free",
+  "description": "Save the voice note from WhatsApp for Windows or WhatsApp Web, drop it into Homeword, then read, copy and keep the text. The audio stays on the computer.",
+  "inLanguage": "en",
+  "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "value": "0" },
+  "tool": [
+    { "@type": "HowToTool", "name": "Homeword for Windows 10 and 11" },
+    { "@type": "HowToTool", "name": "WhatsApp for Windows or WhatsApp Web" }
+  ],
+  "supply": [{ "@type": "HowToSupply", "name": "One or more voice notes received on WhatsApp" }],
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Save the voice note to your PC", "text": "In WhatsApp for Windows or WhatsApp Web, click the voice note, open the menu and choose Save to downloads. You get an .ogg or .opus file." },
+    { "@type": "HowToStep", "position": 2, "name": "Drop the voice notes into Homeword", "text": "Drop one or more voice notes, or a whole folder, onto the Homeword window, choose Text and press Transcribe." },
+    { "@type": "HowToStep", "position": 3, "name": "Read, copy and keep the text", "text": "Read the text with a timestamp for each part, correct it with a double-click, copy it or open it in Word. Transcriptions stay in the list and you can search them all." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.png" alt="" width="32" height="32">Homeword</a>
+    <nav class="links">
+      <a href="../#features">Features</a>
+      <a href="../#privacy">Privacy</a>
+      <a href="../#requirements">Requirements</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../it/trascrivere-vocali-whatsapp/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-whatsapp">Get Homeword</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap read">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Homeword</a> › Transcribe WhatsApp voice notes</nav>
+    <h1>How to transcribe WhatsApp voice notes on your PC, for free</h1>
+    <p class="updated">Updated December 2026</p>
+    <p class="lead">A ten-minute voice note, or twenty voice notes you need to find again next month? Save them (WhatsApp calls them voice messages) from WhatsApp to your Windows PC and turn them into text with Homeword. Homeword doesn't upload the audio anywhere, and there is no limit on length.</p>
+    <ul class="facts">
+      <li>Free</li>
+      <li>Windows 10 and 11</li>
+      <li>No account</li>
+      <li>The audio stays on your PC</li>
+    </ul>
+
+    <section>
+      <h2>Before you start</h2>
+      <div class="box">
+        <ul>
+          <li><strong>WhatsApp on your PC</strong>: the WhatsApp for Windows app or WhatsApp Web in your browser, linked to your phone.</li>
+          <li><strong>Homeword</strong>, free from the Microsoft Store: it installs in one click, with no account and no subscription.</li>
+          <li><strong>A PC with Windows 10 or 11</strong>, 64-bit, at least 4 GB of memory and a few GB of free disk space.</li>
+        </ul>
+      </div>
+      <p class="step-cta"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-whatsapp">Get Homeword free</a></p>
+    </section>
+
+    <section>
+      <h2>How to transcribe a WhatsApp voice note, step by step</h2>
+      <ol class="guide" role="list">
+        <li>
+          <h3>Save the voice note to your PC</h3>
+          <p>The steps are the same in the <strong>WhatsApp for Windows</strong> app and in <strong>WhatsApp Web</strong> (web.whatsapp.com).</p>
+          <ol>
+            <li>Open the chat with the voice note.</li>
+            <li>Click the voice note, then the menu icon.</li>
+            <li>Choose <span class="ui">Save to downloads</span>.</li>
+          </ol>
+          <p>The file goes to your PC's <span class="ui">Downloads</span> folder (with WhatsApp Web, wherever your browser saves downloads). It's an <strong>.ogg</strong> or <strong>.opus</strong> file, the format WhatsApp uses for voice notes. There's no need to convert it to MP3: Homeword opens it as it is.</p>
+          <div class="tip"><p>Lots of voice notes? Save them one after another: they all end up in Downloads. In step 2 you select them together and drop them into Homeword.</p></div>
+          <p>If you can't find the save option, update WhatsApp, or send the voice note from your phone as explained in the <a href="#faq">questions below</a>.</p>
+        </li>
+        <li>
+          <h3>Drop the voice notes into Homeword</h3>
+          <p>Open Homeword and drag the voice note anywhere onto the window, or press <span class="ui">New transcription</span> › <span class="ui">Choose files</span>. You can also drop several voice notes at once or a whole folder: they are transcribed one after another.</p>
+          <p>Under <span class="ui">What do you need?</span> choose <span class="ui">Text</span> and press <span class="ui">Transcribe 1 file</span> (or <span class="ui">Transcribe 3 files</span> if you added three, as in the picture below).</p>
+          <ul>
+            <li>Homeword recognises the language by itself: a voice note in Spanish or Italian works too.</li>
+            <li>If the voice note has names of people or places, or rare words, press <span class="ui">Change</span> and type them in <strong>Words to recognise</strong>, separated by commas: they will be spelled right more often.</li>
+            <li>If you also want the text in Word, under <span class="ui">Change</span> tick <strong>Also create a Word document</strong> before transcribing.</li>
+          </ul>
+          <p>The first time, Homeword downloads the model it uses to transcribe. That's the only time it needs the internet: after that it works offline. While it works, it shows how much time is left, and you can keep using your computer.</p>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-voice-notes-1-queue-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-voice-notes-1-queue-light.png" width="1398" height="885" loading="lazy" alt="The New transcription page with three WhatsApp voice notes (.ogg files), 2 minutes, 48 seconds and 21 seconds long: Text chosen and, at the bottom, the Transcribe 3 files button"></picture></div>
+            <figcaption>Three voice notes dropped into Homeword, “Text” chosen: all that's left is to press <em>Transcribe 3 files</em>.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Read, copy and keep the text</h3>
+          <p>The text opens in the app, split into paragraphs, each with its timestamp.</p>
+          <ul>
+            <li><strong>Click a timestamp</strong> to play the voice note from that point.</li>
+            <li><strong>Double-click a phrase</strong> to correct it.</li>
+            <li><span class="ui">Copy</span> puts all the text on the clipboard, ready to paste into an email, a note or Word. If you ticked the Word document, <span class="ui">Export › Open in Word</span> opens it.</li>
+            <li><strong>Transcribed voice notes stay in the list</strong> on the left. Type a word in <span class="ui">Search the transcriptions</span> and press Enter: it turns up in every voice note you've transcribed, with the time it was said.</li>
+          </ul>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-voice-notes-2-text-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-voice-notes-2-text-light.png" width="1620" height="975" loading="lazy" alt="The text of a 2-minute voice note open in Homeword, split into paragraphs with timestamps, the Copy, Share and Export buttons at the top, the player at the bottom and, on the left, the list with the three transcribed voice notes"></picture></div>
+            <figcaption>The voice note's text, with timestamps to play it from any point; on the left, every voice note you've transcribed.</figcaption>
+          </figure>
+          <div class="tip"><p>A very long voice note? In the <span class="ui">Summary</span> tab press <span class="ui">Make the summary</span>: the summary is made on your PC too. It needs at least 8 GB of memory and, the first time, Homeword asks before downloading its model (about 3 GB).</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="respect">
+      <h2>A note on respect</h2>
+      <div class="box">
+        <p>A voice note is someone's voice. Only transcribe voice notes you've received or sent yourself, and ask the person who spoke before you pass the text on to anyone else.</p>
+        <p>With Homeword the voice note and the text stay on your PC: they aren't uploaded anywhere. They leave your computer only if you share them.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>If you get lots of voice notes</h2>
+      <div class="box">
+        <p>Want them transcribed automatically? Make a folder just for voice notes, choose it in <span class="ui">Settings › Files and folders › Watched folder</span> and move the voice notes there from Downloads: each one is transcribed as soon as it lands there, as long as Homeword is open. Don't pick your whole Downloads folder, or every audio and video file you download will be transcribed.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 style="margin-bottom:20px">Frequently asked questions</h2>
+      <details><summary>Is it really free?</summary><p>Yes. No account, no subscription, no ads and no limit on length.</p></details>
+      <details><summary>Is my voice note uploaded anywhere?</summary><p>No. The transcription happens on your PC. The text leaves your computer only if you share it.</p></details>
+      <details><summary>Do I need to convert the voice note to MP3?</summary><p>No. WhatsApp voice notes are .ogg or .opus files, and Homeword opens them directly. MP3, M4A, WAV and many other audio and video formats work too.</p></details>
+      <details><summary>Can I transcribe lots of voice notes at once?</summary><p>Yes. Drop them all together, or drop the folder they're in: Homeword transcribes them one after another and keeps them all in the list, so you can search them whenever you need to.</p></details>
+      <details><summary>Doesn't WhatsApp already transcribe voice notes?</summary><p>Only on the phone, and in some languages: on Android today only English, Portuguese, Spanish and Russian; on iPhone more. In WhatsApp for Windows and WhatsApp Web the feature isn't available yet. Homeword gives you the text on your PC, in many languages, even for long voice notes or lots at once, and you can keep and search the text.</p></details>
+      <details><summary>What if the voice note is only on my phone?</summary><p>Link WhatsApp to your PC (the Windows app or WhatsApp Web) and follow step 1: recent messages show up there too. Or, on your phone, share the voice note (press and hold it, then look for the share option; it's in a slightly different place on Android and iPhone) and send it to yourself by email or with OneDrive or Google Drive, then open it on your PC.</p></details>
+      <details><summary>Is the text perfect?</summary><p>No: names and rare words can come out wrong, especially if the voice note was recorded in the street or somewhere noisy. Type the names in Words to recognise (step 2) and correct with a double-click (step 3).</p></details>
+      <details><summary>Does it work without internet?</summary><p>Yes, after downloading the model the first time.</p></details>
+      <details><summary>Does it work on a Mac or on a phone?</summary><p>No, for now Homeword is for Windows 10 and 11 only.</p></details>
+    </section>
+  </div>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Try Homeword</h2>
+      <p>Free for Windows. Your voice notes stay on your PC.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-whatsapp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg>
+          Get it from the Microsoft Store
+        </a>
+        <a class="btn btn-ghost" href="../">See all features</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Homeword</div>
+    <nav>
+      <a href="https://github.com/homewordapp/Homeword-Releases#privacy">Privacy</a>
+      <a href="mailto:homeword.app@outlook.com">Contact</a>
+      <a href="https://x.com/homewordapp">X</a>
+      <a href="https://www.instagram.com/homewordapp/">Instagram</a>
+      <a href="https://www.linkedin.com/company/homewordapp">LinkedIn</a>
+      <a href="https://www.youtube.com/@homewordapp">YouTube</a>
+      <a href="../it/trascrivere-vocali-whatsapp/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
