@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcribe a Teams or Zoom recording free, on your PC – Homeword</title>
+<meta name="description" content="Transcribe a Teams, Zoom or Meet recording on your Windows PC: who said what, decisions and action items. Free, no bot in the meeting, nothing uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/">
+<link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/">
+<link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-riunione-teams-zoom/">
+<link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to transcribe a Teams or Zoom recording for free, on your PC">
+<meta property="og:description" content="From a Teams, Zoom or Meet recording to text with who said what, and a summary with the decisions. Free, on Windows, nothing uploaded.">
+<meta property="og:image" content="https://homewordapp.github.io/img/social-card.png">
+<meta property="og:url" content="https://homewordapp.github.io/transcribe-teams-zoom-meeting/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@homewordapp">
+<style>
+  html { scroll-padding-top: 80px; }
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #141a2b;
+    --muted: #5a6275;
+    --line: #e3e6ef;
+    --brand: #2563eb;
+    --brand-strong: #1d4ed8;
+    --brand-soft: #e8efff;
+    --hero-from: #1e3fa8;
+    --hero-to: #2f6bea;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1320;
+      --surface: #171c2c;
+      --text: #eef1f8;
+      --muted: #a3abbf;
+      --line: #283048;
+      --brand: #5b8cff;
+      --brand-strong: #7aa2ff;
+      --brand-soft: #1d2a4d;
+      --hero-from: #16286b;
+      --hero-to: #2350b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a { color: var(--brand); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .read { max-width: 720px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.links a:hover { color: var(--text); }
+  @media (max-width: 720px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 1px solid transparent; transition: transform .1s, background .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-light { background: #fff; color: #1d3fa6; }
+  .btn-light:hover { background: #eef3ff; }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-small { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 360px) { header.top .btn-small { display: none; } }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  .crumbs { font-size: 14.5px; color: var(--muted); margin: 28px 0 0; }
+  .crumbs a { color: var(--muted); }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 10px 0 16px; }
+  p.lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--muted); margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .facts li { background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+
+  section { padding: 44px 0 0; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 6px; }
+  .box p { margin: 0 0 10px; }
+  .box p:last-child { margin-bottom: 0; }
+
+  ol.guide { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.guide > li { counter-increment: step; position: relative; padding: 0 0 36px 58px; }
+  ol.guide > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center;
+  }
+  ol.guide > li:not(:last-child)::after {
+    content: ""; position: absolute; left: 19px; top: 48px; bottom: 8px; width: 2px; background: var(--line);
+  }
+  ol.guide h3 { padding-top: 6px; }
+  ol.guide p { margin: 0 0 10px; }
+  ol.guide ul, ol.guide ol { margin: 0 0 10px; padding-left: 20px; }
+  ol.guide li li { margin-bottom: 4px; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  figure { margin: 14px 0 6px; }
+  figure .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(20,30,60,.08); }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .tip { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 15.5px; margin: 8px 0 10px; }
+  .tip p { margin: 0; }
+  @media (max-width: 560px) {
+    ol.guide > li { padding: 0 0 28px 44px; }
+    ol.guide > li::before { width: 32px; height: 32px; font-size: 15px; }
+    ol.guide > li:not(:last-child)::after { display: none; }
+    ol.guide h3 { padding-top: 3px; }
+  }
+  .step-cta { margin: 6px 0 4px; }
+  .updated { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  .final { text-align: center; background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 64px 0; margin-top: 56px; }
+  .final h2 { color: #fff; }
+  .final p { color: rgba(255,255,255,.9); margin: 0 0 28px; }
+  .final .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to transcribe a Teams or Zoom recording for free, on your PC",
+  "description": "Download the meeting recording from Teams, Zoom or Meet, drop it into Homeword, read who said what and get the decisions and action items. The audio stays on the computer.",
+  "inLanguage": "en",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Homeword for Windows 10 and 11"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "A Microsoft Teams, Zoom or Google Meet recording"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Get the recording",
+      "text": "Download the .mp4 from Teams (OneDrive or SharePoint) or Google Drive, or use the .m4a file Zoom saves in Documents › Zoom."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Drop it into Homeword",
+      "text": "Drag the file onto the Homeword window, choose Text and press Transcribe 1 file."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read who said what",
+      "text": "The text is split by speaker with the minute of each turn; type the real names in Who speaks."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Get the decisions and the action items",
+      "text": "In the Summary tab press Make the summary, or pick Minutes for the date, attendees and action items."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.png" alt="" width="32" height="32">Homeword</a>
+    <nav class="links">
+      <a href="../#features">Features</a>
+      <a href="../#privacy">Privacy</a>
+      <a href="../#requirements">Requirements</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../it/trascrivere-riunione-teams-zoom/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-meeting">Get Homeword</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap read">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Homeword</a> › Transcribe a Teams or Zoom recording</nav>
+    <h1>How to transcribe a Teams or Zoom recording for free, on your PC</h1>
+    <p class="updated">Updated December 2026</p>
+    <p class="lead">Got a Teams, Zoom or Meet recording? Homeword turns it into text on your Windows PC, with who said what, and a summary of the decisions and action items. Free, no bot in the meeting, nothing uploaded.</p>
+    <ul class="facts">
+      <li>Free</li>
+      <li>Windows 10 and 11</li>
+      <li>No account</li>
+      <li>Tells speakers apart</li>
+      <li>The audio stays on your PC</li>
+    </ul>
+
+    <section>
+      <h2>Before you start</h2>
+      <div class="box">
+        <ul>
+          <li><strong>The meeting recording</strong>: the .mp4 or .m4a file from Teams, Zoom or Meet. Don't have one? You can record the call with Homeword, <a href="#record">as explained below</a>.</li>
+          <li><strong>Homeword</strong>, free from the Microsoft Store: it installs in one click, with no account and no subscription.</li>
+          <li><strong>A PC with Windows 10 or 11</strong>, 64-bit, at least 4 GB of memory (RAM; 8 GB for the summary) and a few GB of free disk space.</li>
+        </ul>
+      </div>
+      <p class="step-cta"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-meeting">Get Homeword free</a></p>
+    </section>
+
+    <section>
+      <h2>How to transcribe a meeting recording, step by step</h2>
+      <ol class="guide" role="list">
+        <li>
+          <h3>Get the recording</h3>
+          <ul>
+            <li><strong>Teams</strong>: the recording shows up in the meeting chat and is saved in the OneDrive of whoever recorded it (in SharePoint for channel meetings). Open it and choose <span class="ui">Download</span>: you get an .mp4 file. Whether you can record depends on your organisation's settings.</li>
+            <li><strong>Zoom</strong>: with local recording, Zoom saves the files when the meeting ends in <span class="ui">Documents › Zoom</span>, in a folder named after the date and the meeting. Next to the .mp4 video there is an audio-only .m4a file: it's all you need for the text, and it's smaller. If you recorded to the cloud, download it from the recordings page on Zoom's website.</li>
+            <li><strong>Google Meet</strong>: the recording goes to the organiser's Google Drive, in the <span class="ui">Meet Recordings</span> folder. Download it as an .mp4.</li>
+          </ul>
+          <p>There's no need to convert the file: Homeword opens MP4, M4A, MP3, WAV and many other audio and video formats.</p>
+        </li>
+        <li>
+          <h3>Drop it into Homeword</h3>
+          <p>Open Homeword and drag the file anywhere onto the window, or press <span class="ui">New transcription</span> › <span class="ui">Choose files</span>. You can add several meetings at once: they are transcribed one after another.</p>
+          <p>Under <span class="ui">What do you need?</span> choose <span class="ui">Text</span> and press <span class="ui">Transcribe 1 file</span>.</p>
+          <ul>
+            <li>Press <span class="ui">Change</span> and type the names of colleagues, clients and products in <strong>Words to recognise</strong>, separated by commas: they will be spelled right more often.</li>
+          </ul>
+          <p>The first time, Homeword downloads the model it uses to transcribe (the line above the button says how big it is); after that it transcribes offline. While it works it shows the time left, and you can keep using your computer.</p>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-meeting-1-file-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-meeting-1-file-light.png" width="1128" height="705" loading="lazy" alt="The New transcription page with the file Teams meeting 2026-12-15.mp4, Text chosen and, at the bottom, the Transcribe 1 file button"></picture></div>
+            <figcaption>The Teams recording in Homeword, “Text” chosen: all that's left is to press <em>Transcribe 1 file</em>.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Read who said what</h3>
+          <p>The text opens in the app, split by speaker, with the minute of each turn. Homeword works out by itself how many people are speaking and calls them Speaker 1, Speaker 2…</p>
+          <ul>
+            <li>In <span class="ui">Who speaks</span> click a name and type the real one: they change in the text and in every file.</li>
+            <li><strong>Click a minute</strong> to play the meeting from that point, <strong>double-click a phrase</strong> to correct it.</li>
+            <li><span class="ui">Copy</span> puts all the text on the clipboard; <span class="ui">Export</span> saves it as a Word document or a PDF.</li>
+            <li>Meetings stay in the list on the left: type a word in <span class="ui">Search the transcriptions</span> and find it in all of them, with the minute it was said.</li>
+          </ul>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-meeting-2-text-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-meeting-2-text-light.png" width="1620" height="975" loading="lazy" alt="The transcript of a meeting with three people, Mark, Julia and Sarah, each with the minute of their turn; on the left the list of transcriptions, at the bottom the audio player"></picture></div>
+            <figcaption>The meeting split by speaker, with real names and the minute of each turn.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Get the decisions and the action items</h3>
+          <p>In the <span class="ui">Summary</span> tab press <span class="ui">Make the summary</span>. With three or more people Homeword suggests the meeting summary: in short, topics, decisions and things to do, with who does them, if it was said. Need formal minutes with the date, attendees and action items? Under <span class="ui">What kind of recording is it?</span> pick <strong>Minutes</strong>.</p>
+          <p>In the <span class="ui">Questions</span> tab you can ask, for example, “When does the delivery arrive?”: the answer comes with the minute it was talked about.</p>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-meeting-3-summary-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-meeting-3-summary-light.png" width="1398" height="960" loading="lazy" alt="The meeting's Summary tab with In short, Topics discussed, Decisions made and To do, and on the right who spoke and for how long"></picture></div>
+            <figcaption>The meeting summary: decisions and things to do, made on your PC.</figcaption>
+          </figure>
+          <div class="tip"><p>The summary and the answers are made on your PC too. They need at least 8 GB of memory and, the first time, Homeword asks before downloading its model (about 3 GB). You can also copy the transcript for ChatGPT from the <span class="ui">Share</span> menu, knowing that the text then leaves your PC.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="record">
+      <h2>No recording? Record with Homeword</h2>
+      <div class="box">
+        <p>If Teams or Zoom won't let you record, you can record the call on your PC with Homeword. Press <span class="ui">Record</span> in the column on the left, choose <strong>Your voice (microphone)</strong> and <strong>PC audio</strong> and press <span class="ui">Start recording</span>. At the end press <span class="ui">Stop and transcribe</span>: the transcription starts by itself. On many PCs the text already appears while you talk.</p>
+        <p>With both sources your voice stays apart from the others: in the text you are “You” (or the name you type), the others Speaker 1, Speaker 2… If Homeword is open when you join a call in Teams, Zoom, Webex or the browser, it offers to record it. Use headphones: with speakers the microphone hears the others a second time.</p>
+      </div>
+    </section>
+
+    <section id="respect">
+      <h2>Tell people you're recording</h2>
+      <div class="box">
+        <p>Before you record, tell people and ask for their consent, following your company's rules too. The recording screen has a ready sentence to say or paste in the meeting chat: <span class="ui">Copy the notice</span>.</p>
+        <p>With Homeword the recording and the text stay on your PC: they aren't uploaded anywhere and no bot joins the meeting.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 style="margin-bottom:20px">Frequently asked questions</h2>
+      <details><summary>Is it really free?</summary><p>Yes. No account, no subscription, no ads and no limit on length.</p></details>
+      <details><summary>Is the meeting uploaded anywhere?</summary><p>No. Transcription, speaker recognition, the summary and the answers all run on your PC. The text leaves your computer only if you share it.</p></details>
+      <details><summary>Don't Teams and Zoom already transcribe?</summary><p>Partly. Teams' transcription usually has to be started during the meeting and depends on your licence and your organisation's rules; Zoom's cloud transcript needs a paid plan. Homeword works on the file, also after the meeting and for old recordings, and sends nothing to any service.</p></details>
+      <details><summary>Do I need to convert the MP4?</summary><p>No. Homeword opens MP4, M4A, MP3, WAV and many other formats directly. From a video it only uses the audio.</p></details>
+      <details><summary>How long does a one-hour meeting take?</summary><p>It depends on the PC. Homeword shows the time left while it works and, after the first transcription, estimates it before it starts. You can keep using your computer meanwhile.</p></details>
+      <details><summary>How well does it tell who is speaking?</summary><p>It works well when voices are different and people speak one at a time. With very similar voices, noise or people talking over each other it can get confused: you can fix who said a phrase with a double-click.</p></details>
+      <details><summary>Which languages does it work in?</summary><p>English, Italian and many other languages, which Homeword recognises by itself. It can also translate the text into other languages, on your PC.</p></details>
+      <details><summary>Does it work without internet?</summary><p>Yes, after downloading the model the first time.</p></details>
+      <details><summary>Does it work on a Mac or on a phone?</summary><p>No, for now Homeword is for Windows 10 and 11 only.</p></details>
+    </section>
+  </div>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Try Homeword</h2>
+      <p>Free for Windows. Your meetings stay on your PC.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-meeting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg>
+          Get it from the Microsoft Store
+        </a>
+        <a class="btn btn-ghost" href="../">See all features</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Homeword</div>
+    <nav>
+      <a href="https://github.com/homewordapp/Homeword-Releases#privacy">Privacy</a>
+      <a href="mailto:homeword.app@outlook.com">Contact</a>
+      <a href="https://x.com/homewordapp">X</a>
+      <a href="https://www.instagram.com/homewordapp/">Instagram</a>
+      <a href="https://www.linkedin.com/company/homewordapp">LinkedIn</a>
+      <a href="https://www.youtube.com/@homewordapp">YouTube</a>
+      <a href="../it/trascrivere-riunione-teams-zoom/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
