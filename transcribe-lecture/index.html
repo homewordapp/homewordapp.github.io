@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to transcribe a lecture for free on your PC – Homeword</title>
-<meta name="description" content="Transcribe a recorded lecture for free on your Windows PC: text with timestamps, corrections and a summary to study from. The audio is not uploaded anywhere.">
+<title>How to transcribe lectures for free on a Windows PC – Homeword</title>
+<meta name="description" content="Transcribe recorded lectures for free on Windows: text with timestamps, corrections, Word and a summary to study from. No length limit, and the audio stays on your PC.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://homewordapp.github.io/transcribe-lecture/">
 <link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-lecture/">
@@ -141,6 +141,8 @@
     ol.guide > li:not(:last-child)::after { display: none; }
     ol.guide h3 { padding-top: 3px; }
   }
+  html { scroll-padding-top: 130px; }
+  .lead strong { color: var(--text); font-weight: 600; }
   .step-cta { margin: 6px 0 4px; }
   .updated { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
 
@@ -172,11 +174,11 @@
   "step": [
     { "@type": "HowToStep", "position": 1, "name": "Install Homeword", "text": "Get it free from the Microsoft Store. No account and no subscription." },
     { "@type": "HowToStep", "position": 2, "name": "Drop the recording into the window", "text": "A file from your phone or voice recorder, a recorded online class or a video all work." },
-    { "@type": "HowToStep", "position": 3, "name": "Choose Text, tick Word and add the course's key terms", "text": "Under Change pick the quality, tick Also create a Word document and type names, acronyms and technical terms in Words to recognise." },
+    { "@type": "HowToStep", "position": 3, "name": "Choose Text and add the course's key terms", "text": "Under Change pick the quality and type names, acronyms and technical terms in Words to recognise. If you like, tick Also create a Word document." },
     { "@type": "HowToStep", "position": 4, "name": "Press Transcribe", "text": "While it works, Homeword shows how much time is left. You can keep using the computer." },
     { "@type": "HowToStep", "position": 5, "name": "Read, listen and correct", "text": "Click a timestamp to listen from there and double-click a phrase to correct it." },
     { "@type": "HowToStep", "position": 6, "name": "Make a summary to study from", "text": "In the Summary tab choose Lecture or talk and press Make the summary." },
-    { "@type": "HowToStep", "position": 7, "name": "Export and revise", "text": "Open the transcript in Word, ask questions about the lecture and search a word across all your lectures." }
+    { "@type": "HowToStep", "position": 7, "name": "Export and revise for the exam", "text": "Save the transcript in Word or PDF, search a word across all your lectures and ask questions." }
   ]
 }
 </script>
@@ -202,7 +204,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Homeword</a> › Transcribe a lecture</nav>
     <h1>How to transcribe a lecture for free on your PC</h1>
     <p class="updated">Updated December 2026</p>
-    <p class="lead">From the recording to a transcript with timestamps, corrections and a summary to study from. Homeword transcribes on your Windows PC: the audio isn't uploaded anywhere and there are no limits on length.</p>
+    <p class="lead"><strong>To transcribe a lecture you need the recording and a program that turns it into text.</strong> Homeword is free and does it on your Windows PC: drop the file into the window, read the text with timestamps, correct it and make a summary to study from. The recording isn't uploaded, and there are no limits on length.</p>
+    <p class="step-cta" style="margin:0 0 20px"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-lecture">Get Homeword free</a></p>
     <ul class="facts">
       <li>Free</li>
       <li>Windows 10 and 11</li>
@@ -211,16 +214,29 @@
     </ul>
     <a class="video" href="https://youtu.be/qX3ZuSgPPZ8">
       <img src="../img/tutorial-lezione-640.jpg" width="640" height="360" alt="">
-      <div><span class="video-title"><span aria-hidden="true">&#x25B6;&#xFE0E; </span>Watch the video (3&nbsp;minutes)</span><span class="video-note">The same steps as this guide, on YouTube. In Italian, with English subtitles.</span></div>
+      <div><span class="video-title"><span aria-hidden="true">&#x25B6;&#xFE0E; </span>Watch the video (3&nbsp;minutes)</span><span class="video-note">The main steps of this guide, on YouTube, in Italian with English subtitles. Homeword has become faster on PCs without an NVIDIA card since this video was made, so go by the times on this page.</span></div>
     </a>
+
+    <section>
+      <h2>What can you use to transcribe a lecture?</h2>
+      <div class="box">
+        <ul>
+          <li><strong>Homeword</strong>: free, for Windows 10 and 11, with no limit on minutes. It works on your PC and makes the summary too. It doesn't run on a Mac or a phone.</li>
+          <li><strong>Word on the web, with a Microsoft 365 subscription</strong>: in <span class="ui">Home › Dictate › Transcribe</span> you upload the audio, up to 300 minutes a month. The file goes online. Check whether your university gives you a subscription.</li>
+          <li><strong>Google Docs</strong>: voice typing writes what you say into the microphone. Google's guide explains how to dictate, not how to transcribe a file you've already recorded.</li>
+          <li><strong>By hand</strong>: listen, pause and type. You need almost nothing, but it's the slowest way.</li>
+        </ul>
+      </div>
+      <p class="updated" style="margin:12px 0 0">Word and Google details checked on 31 December 2026 on <a href="https://support.microsoft.com/en-us/word/transcribe-your-recordings">Microsoft's</a> and <a href="https://support.google.com/docs/answer/4492226?hl=en">Google's</a> pages.</p>
+    </section>
 
     <section>
       <h2>Before you start</h2>
       <div class="box">
         <ul>
           <li><strong>The lecture recording</strong>: the file from your phone or voice recorder, a recorded class from Teams, Zoom or Meet, a video. MP3, M4A, WAV, OGG, MP4, MKV, MOV and many other formats work.</li>
-          <li><strong>A PC with Windows 10 or 11</strong>, 64-bit, at least 4 GB of memory (8 GB for the summary) and a few GB of free disk space. An NVIDIA graphics card helps, but you don't need one.</li>
-          <li><strong>Permission to record.</strong> If you record in class, ask the lecturer first.</li>
+          <li><strong>A PC with Windows 10 or 11</strong>, 64-bit, at least 4 GB of memory (8 GB for the summary and questions) and a few GB of free disk space. An NVIDIA graphics card helps, but you don't need one.</li>
+          <li><strong>Permission to record.</strong> Ask the lecturer and check your university's rules: <a href="#permission">read more</a>.</li>
         </ul>
       </div>
     </section>
@@ -230,20 +246,19 @@
       <ol class="guide" role="list">
         <li>
           <h3>Install Homeword</h3>
-          <p>Get it free from the Microsoft Store: it installs in one click, with no account and no subscription.</p>
-          <p class="step-cta"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-lecture">Get Homeword free</a></p>
+          <p><a href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-lecture">Get it free from the Microsoft Store</a>: it installs in one click, with no account and no subscription.</p>
         </li>
         <li>
           <h3>Drop the recording into the window</h3>
           <p>Drag it anywhere onto the window, or press <span class="ui">New transcription</span> › <span class="ui">Choose files</span>. You can add several lectures at once: they're transcribed one after another.</p>
         </li>
         <li>
-          <h3>Choose “Text”, tick Word and add the course's key terms</h3>
+          <h3>Choose “Text” and add the course's key terms</h3>
           <p>Under <span class="ui">What do you need?</span> choose <span class="ui">Text</span>. Then open <span class="ui">Change</span>:</p>
           <ul>
             <li><strong>Quality</strong>: Homeword marks the one suggested for your PC. <span class="ui">Best</span> makes fewer mistakes but is slower: if you can leave it running (even overnight), pick it.</li>
             <li><strong>Words to recognise</strong>: type authors' names, acronyms and technical terms from the course, separated by commas. They'll be spelled right more often, especially with the <span class="ui">Best</span> quality. A few precise ones work best.</li>
-            <li><strong>Also create a Word document (.docx)</strong>: tick it before you transcribe, so the transcript is waiting for you in Word. If you also want a PDF: <span class="ui">Settings › Files and folders › Also export › PDF</span>.</li>
+            <li><strong>Also create a Word document (.docx)</strong>: tick it if you want the transcript in Word. If you forget, you can make it later (step 7).</li>
           </ul>
           <figure>
             <div class="frame"><picture><source srcset="../img/en-lecture-1-options-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-lecture-1-options-light.png" width="1305" height="1262" loading="lazy" alt="The New transcription page with a 1 h 32 min lecture: Text chosen, the options open with the suggested Balanced quality, the words to recognise (Arkwright, Hargreaves, spinning jenny, water frame, Stephenson) and the box Also create a Word document ticked"></picture></div>
@@ -254,13 +269,14 @@
           <h3>Press “Transcribe 1 file”</h3>
           <p>The first time, Homeword downloads the model for the quality you chose. That's the only time it needs the internet: after that it works offline.</p>
           <p>While it works, Homeword shows how much time is left; from your second transcription on, it tells you how long it will take before it starts. You can keep using the computer, and the text appears as it goes. On a laptop, keep it plugged in with the lid open. If the PC switches off halfway, the transcription picks up where it left off.</p>
-          <div class="tip"><p>At the suggested quality, an hour-long lecture in English, Italian or another European language takes about 6 to 10 minutes, even on a 2020 laptop without a graphics card. In other languages it takes 15 to 30 minutes, unless the PC has an NVIDIA graphics card, even an entry-level one. On a less powerful PC, everything takes longer.</p></div>
+          <div class="tip"><p>At Balanced quality, an hour of recording in English or Italian takes 6 to 10 minutes: we measured it on a 2020 laptop, using only its processor and not the graphics card. Best quality, many other languages and less powerful PCs take longer. <a href="../#speed">See the measured times</a>.</p></div>
         </li>
         <li>
           <h3>Read, listen and correct</h3>
           <p>The transcript opens in the app, split into paragraphs, each with its timestamp.</p>
           <ul>
             <li><strong>Click a timestamp</strong> to listen to the lecture from that point.</li>
+            <li><strong>Can't make out a word?</strong> Slow the playback down, to as little as 0.5×, from the bar at the bottom.</li>
             <li><strong>Double-click a phrase</strong> to correct it. When you save, the correction goes into every file (text, Word, PDF).</li>
             <li><strong>Find in the text</strong> (Ctrl+F): if a term is always wrong in the same way, search for it, then press <span class="ui">Replace…</span> › <span class="ui">Replace all</span> to fix it across the whole transcript at once.</li>
           </ul>
@@ -281,11 +297,11 @@
           <div class="tip"><p>The summary is good at the big picture but can get a detail wrong: before the exam, check the important points in the transcript.</p></div>
         </li>
         <li>
-          <h3>Export and revise</h3>
+          <h3>Export and revise for the exam</h3>
           <ul>
-            <li><span class="ui">Export › Open in Word</span> opens the transcript ready to tidy up and print. If you didn't tick Word, press <span class="ui">Copy</span> and paste the text into Word or Google Docs.</li>
-            <li>In the <span class="ui">Questions</span> tab, ask questions about the lecture, for example “What is it about?”: the answer shows the time it was said. Each answer takes half a minute or so.</li>
-            <li>Type a word in <span class="ui">Search the transcriptions</span> and press Enter: it turns up in all your lectures this term, with the time.</li>
+            <li><strong>In Word or PDF</strong>: <span class="ui">Export › Open in Word</span>. If you didn't tick Word, open <span class="ui">Export</span> and, under <span class="ui">Also save as</span>, choose <span class="ui">Word document</span> or <span class="ui">PDF</span>: no need to transcribe again.</li>
+            <li><strong>Look up a topic</strong>: type a word in <span class="ui">Search the transcriptions</span> and press Enter. You'll see every lecture where it comes up, with the time.</li>
+            <li><strong>Ask questions</strong>: in the <span class="ui">Questions</span> tab, ask about one lecture, for example “What is it about?”. To ask about all of them at once, press <span class="ui">Ask all…</span> on the search results page. The answer shows the time it was said: check the important points there.</li>
           </ul>
         </li>
       </ol>
@@ -306,13 +322,15 @@
 
     <section>
       <h2 style="margin-bottom:20px">Common questions</h2>
-      <details><summary>Is it really free?</summary><p>Yes. No account, no subscription, no ads and no limits on length.</p></details>
-      <details><summary>Is my audio uploaded anywhere?</summary><p>No. Transcription, corrections, summary and questions all work on your PC. The text leaves your computer only if you share it.</p></details>
-      <details><summary>How do I get the recording from my phone to the PC?</summary><p>With a USB cable, or by sending it to yourself by email, OneDrive or Google Drive. On Android it's in your voice recorder app; on iPhone, open Voice Memos and tap Share.</p></details>
+      <details><summary>Can I record my professor's lecture?</summary><p id="permission">Ask the lecturer and check your university's rules before recording: they can change even from one course to another. Some also forbid uploading the recording to outside services, transcription tools included. Homeword doesn't upload it, but that doesn't replace permission: ask anyway, and also before passing the recording or the transcript on to others.</p></details>
+      <details><summary>How long does it take to transcribe an hour-long lecture?</summary><p>With Homeword, 6 to 10 minutes in English or Italian, at Balanced quality and using only the processor of a 2020 laptop. A less powerful PC takes longer, and the first time there's also the model to download. Allow some time to read it through and correct it.</p></details>
+      <details><summary>Is there a free program with no limit on minutes?</summary><p>Yes, Homeword: no account, no subscription, no ads and no limit on minutes. You need a PC with Windows 10 or 11.</p></details>
+      <details><summary>Is the recording uploaded anywhere?</summary><p>No, Homeword never uploads it. Transcription, summary and questions all happen on your PC, even without internet once the models are downloaded. The text leaves your computer only if you share it, or if you choose Google Translate for translations in Settings: in that case it goes to Google.</p></details>
+      <details><summary>Can I transcribe an online class or a video?</summary><p>Yes. If you have the file, drop it into Homeword: MP4, MKV, MOV and other formats work. If the class is live on Teams, Zoom or Meet and you have permission, you can record it with Homeword: see <a href="../transcribe-teams-zoom-meeting/#record">how to record from your PC</a>.</p></details>
+      <details><summary>How do I get the recording from my phone to the PC?</summary><p>From Android: Quick Share, LocalSend or a USB cable. From an iPhone: LocalSend. The steps are in the guide <a href="../record-on-your-phone/">record on your phone, transcribe on your PC</a>.</p></details>
       <details><summary>Is the transcript perfect?</summary><p>No: names and rare terms can come out wrong, especially if the audio is distant or noisy. That's why it pays to add the course's key terms (step 3) and correct with a double-click (step 5).</p></details>
       <details><summary>What if students speak in the recording too?</summary><p>Homeword tells the voices apart. Press <strong>Who speaks</strong> above the transcript and type “Lecturer” in place of Speaker 1: the name changes in the text and in every file.</p></details>
-      <details><summary>Does it work without internet?</summary><p>Yes, once the models are downloaded. Each model is downloaded only once, the first time you use it.</p></details>
-      <details><summary>What if the lecture is in another language?</summary><p>Homeword recognises the language by itself. If you like, it translates the transcript into any of 42 languages, still on your PC. The summary can be in English: in the Summary tab open <strong>Language and instructions › Summary language</strong> and choose English.</p></details>
+      <details><summary>What if the lecture is in another language?</summary><p>Homeword recognises the language by itself. If you like, it translates the transcript into any of 42 languages, on your PC unless you choose Google Translate. The summary can be in English: in the Summary tab open <strong>Language and instructions › Summary language</strong> and choose English.</p></details>
       <details><summary>Does it work on a Mac?</summary><p>No, for now Homeword is for Windows 10 and 11 only.</p></details>
     </section>
   </div>
