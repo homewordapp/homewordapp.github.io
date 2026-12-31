@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to transcribe an interview for free on a PC – Homeword</title>
+<meta name="description" content="Transcribe an interview for your thesis: text with speakers and timestamps, quotes you can check, Word export. Free on Windows, audio stays on your PC.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://homewordapp.github.io/transcribe-interview/">
+<link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-interview/">
+<link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-intervista/">
+<link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-interview/">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to transcribe an interview for free on your PC">
+<meta property="og:description" content="Transcribe an interview for your thesis: text with speakers and timestamps, quotes you can check, Word export. Free on Windows, audio stays on your PC.">
+<meta property="og:image" content="https://homewordapp.github.io/img/social-card.png">
+<meta property="og:url" content="https://homewordapp.github.io/transcribe-interview/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@homewordapp">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #141a2b;
+    --muted: #5a6275;
+    --line: #e3e6ef;
+    --brand: #2563eb;
+    --brand-strong: #1d4ed8;
+    --brand-soft: #e8efff;
+    --hero-from: #1e3fa8;
+    --hero-to: #2f6bea;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1320;
+      --surface: #171c2c;
+      --text: #eef1f8;
+      --muted: #a3abbf;
+      --line: #283048;
+      --brand: #5b8cff;
+      --brand-strong: #7aa2ff;
+      --brand-soft: #1d2a4d;
+      --hero-from: #16286b;
+      --hero-to: #2350b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a { color: var(--brand); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .read { max-width: 720px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.links a:hover { color: var(--text); }
+  @media (max-width: 720px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 1px solid transparent; transition: transform .1s, background .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-light { background: #fff; color: #1d3fa6; }
+  .btn-light:hover { background: #eef3ff; }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-small { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 360px) { header.top .btn-small { display: none; } }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  .crumbs { font-size: 14.5px; color: var(--muted); margin: 28px 0 0; }
+  .crumbs a { color: var(--muted); }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 10px 0 16px; }
+  p.lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--muted); margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .facts li { background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  .video { display: flex; gap: 16px; align-items: center; margin: 20px 0 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); transition: border-color .15s; }
+  .video:hover { border-color: var(--brand); }
+  .video:hover .video-title { text-decoration: underline; }
+  .video:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .video img { flex: none; width: 200px; max-width: 40%; border-radius: 10px; }
+  .video-title { display: block; color: var(--brand); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .video-note { display: block; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  @media (max-width: 520px) { .video { gap: 12px; } .video img { width: 128px; } .video-title { font-size: 16px; } .video-note { font-size: 14px; } }
+  @media (max-width: 520px) { .video { flex-direction: column; align-items: stretch; } .video img { width: 100%; max-width: none; } }
+
+  section { padding: 44px 0 0; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .box ul, .box ol { margin: 0; padding-left: 20px; }
+  .box > :first-child { margin-top: 0; }
+  .box > :last-child { margin-bottom: 0; }
+  .box li { margin-bottom: 6px; }
+
+  ol.guide { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.guide > li { counter-increment: step; position: relative; padding: 0 0 36px 58px; }
+  ol.guide > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center;
+  }
+  ol.guide > li:not(:last-child)::after {
+    content: ""; position: absolute; left: 19px; top: 48px; bottom: 8px; width: 2px; background: var(--line);
+  }
+  ol.guide h3 { padding-top: 6px; }
+  ol.guide p { margin: 0 0 10px; }
+  ol.guide ul { margin: 0 0 10px; padding-left: 20px; }
+  ol.guide li li { margin-bottom: 4px; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  figure { margin: 14px 0 6px; }
+  figure .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(20,30,60,.08); }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .tip { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 15.5px; margin: 8px 0 10px; }
+  .tip p { margin: 0; }
+  @media (max-width: 560px) {
+    ol.guide > li { padding: 0 0 28px 44px; }
+    ol.guide > li::before { width: 32px; height: 32px; font-size: 15px; }
+    ol.guide > li:not(:last-child)::after { display: none; }
+    ol.guide h3 { padding-top: 3px; }
+  }
+  html { scroll-padding-top: 130px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .step-cta { margin: 6px 0 4px; }
+  .updated { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  .final { text-align: center; background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 64px 0; margin-top: 56px; }
+  .final h2 { color: #fff; }
+  .final p { color: rgba(255,255,255,.9); margin: 0 0 28px; }
+  .final .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  ol.guide .tip p { margin: 0; }
+  h1, h2 { text-wrap: balance; }
+  ol.guide > li:last-child { padding-bottom: 0; }
+  @media (max-width: 560px) { .ui { white-space: normal; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to transcribe an interview for free on your PC",
+  "description": "From the interview recording to a transcript with speakers and timestamps, corrections, quotes and a Word document, with Homeword on Windows. The audio stays on the computer.",
+  "inLanguage": "en",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "EUR",
+    "value": "0"
+  },
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Homeword for Windows 10 and 11"
+    }
+  ],
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": "The interview recording (audio or video)"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install Homeword",
+      "text": "Get it free from the Microsoft Store. No account and no subscription."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Drop the recording into the window",
+      "text": "A file from your phone or voice recorder, a recorded video call or a video all work. You can add several interviews at once."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Choose Text and set the options",
+      "text": "Under Change pick the quality, type names in Words to recognise and tick Put the time at the start of each paragraph."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Press Transcribe",
+      "text": "While it works, Homeword shows how much time is left. You can keep using the computer."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Give the voices a name or a code",
+      "text": "In Who speaks type the name or a code such as P1: it changes in the text and in every file."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Listen and correct",
+      "text": "Click a timestamp to listen from there and double-click a phrase to correct it."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "Find the themes and the quotes",
+      "text": "Make a Conversation or interview summary, search a word across all your interviews and listen to each phrase before you quote it."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 8,
+      "name": "Export to Word",
+      "text": "Open Export and choose Open in Word, or Word document or PDF under Also save as."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.png" alt="" width="32" height="32">Homeword</a>
+    <nav class="links">
+      <a href="../#features">Features</a>
+      <a href="../#privacy">Privacy</a>
+      <a href="../#requirements">Requirements</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../it/trascrivere-intervista/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-interview">Get Homeword</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap read">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Homeword</a> › Transcribe an interview</nav>
+    <h1>How to transcribe an interview for free on your PC</h1>
+    <p class="updated">Updated December 2026</p>
+    <p class="lead"><strong>To transcribe an interview you need the recording, a program that turns it into text and some time to check it.</strong> Homeword is free and works on your Windows PC: it tells the voices apart, adds timestamps, lets you correct while you listen and exports to Word. Use it for a thesis, a research project or an article. The recording isn't uploaded, and there are no limits on length.</p>
+    <p class="step-cta" style="margin:0 0 20px"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-interview">Get Homeword free</a></p>
+    <ul class="facts">
+      <li>Free</li>
+      <li>Windows 10 and 11</li>
+      <li>No account</li>
+      <li>Tells speakers apart</li>
+      <li>The audio stays on your PC</li>
+    </ul>
+
+    <section>
+      <h2>What can you use to transcribe an interview?</h2>
+      <div class="box">
+        <ul>
+          <li><strong>Homeword</strong>: free, for Windows 10 and 11, with no limit on minutes. It transcribes on your PC, tells the voices apart and makes a summary too. It doesn't run on a Mac or a phone.</li>
+          <li><strong>Word on the web, with a Microsoft 365 subscription</strong>: you upload the audio, up to 300 minutes a month, and get the text with the speakers separated. The file is saved in your OneDrive, so it goes online.</li>
+          <li><strong>oTranscribe</strong>: free, in your browser. You do the typing: it helps you pause and restart the audio and add timestamps. Its site says the audio and the transcript never leave your computer.</li>
+          <li><strong>By hand, with an audio player and Word</strong>: listen, pause and type. It's the slowest way, but you get to know every word of the interview.</li>
+        </ul>
+      </div>
+      <p class="updated" style="margin:12px 0 0">Word and oTranscribe details checked on 31 December 2026 on <a href="https://support.microsoft.com/en-us/word/transcribe-your-recordings">Microsoft's</a> and <a href="https://otranscribe.com/">oTranscribe's</a> pages.</p>
+    </section>
+
+    <section>
+      <h2>Before you start</h2>
+      <div class="box">
+        <ul>
+          <li><strong>Consent, before you record.</strong> Tell the person you're recording, why, who will read the text, and whether you'll use their name or a code. For a thesis or a research project, ask your supervisor whether there's a form to sign.</li>
+          <li><strong>The recording</strong>: the file from your phone or voice recorder, a video call, a video. MP3, M4A, WAV, OGG, MP4, MKV, MOV and many other formats work. If it's on your phone, here's <a href="../record-on-your-phone/">how to get it to your PC</a>.</li>
+          <li><strong>A PC with Windows 10 or 11</strong>, 64-bit, at least 4 GB of memory (8 GB for the summary and questions) and a few GB of free disk space. An NVIDIA graphics card helps, but you don't need one.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="verbatim">Verbatim or clean transcript?</h2>
+      <div class="box">
+        <p>Decide before you start, and treat every interview the same way.</p>
+        <ul>
+          <li><strong>Verbatim</strong>: you write down everything, including “um”, repetitions, unfinished sentences, pauses and laughter. You need it when how someone speaks matters.</li>
+          <li><strong>Clean</strong>: you write what was said, without hesitations and false starts. It's easier to read, and often enough when the content is what matters.</li>
+        </ul>
+        <p><strong>What Homeword does.</strong> The text is somewhere in between: “um”, repetitions and broken-off sentences sometimes stay and sometimes don't, and a “mhm” that meant yes may be missing too. Pauses, laughter and people talking over each other aren't marked.</p>
+        <p>Use it as a first draft: as you listen again, add what's missing for a verbatim transcript, or take out the hesitations that are left for a clean one. Say in your thesis which approach you followed. If in doubt, your supervisor decides.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to transcribe a recorded interview, step by step</h2>
+      <ol class="guide" role="list">
+        <li>
+          <h3>Install Homeword</h3>
+          <p><a href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-interview">Get it free from the Microsoft Store</a>: it installs in one click, with no account and no subscription.</p>
+        </li>
+        <li>
+          <h3>Drop the recording into the window</h3>
+          <p>Drag it anywhere onto the window, or press <span class="ui">New transcription › Choose files</span>. Got several interviews? Add them together: they're transcribed one after another. Give each file a clear name, such as “Interview P1”, so you can spot it in the list.</p>
+        </li>
+        <li>
+          <h3>Choose “Text” and set the options</h3>
+          <p>Under <span class="ui">What do you need?</span> choose <span class="ui">Text</span>. Then open <span class="ui">Change</span>:</p>
+          <ul>
+            <li><strong>Quality</strong>: Homeword marks the one suggested for your PC. <span class="ui">Best</span> makes fewer mistakes but is slower: for an interview you'll quote from, pick it if you can leave it running.</li>
+            <li><strong>How many people are speaking?</strong>: <span class="ui">Automatic</span> is usually fine. If you know there are two of you, you can set 2.</li>
+            <li><strong>Words to recognise</strong>: type the names, places and terms that will come up, separated by commas. A few precise ones work best.</li>
+            <li><strong>Put the time at the start of each paragraph</strong>: tick it now if you want timestamps in the Word document too. You'll need them for your quotes.</li>
+            <li><strong>Also create a Word document (.docx)</strong>: if you forget, you can make it later (step 8).</li>
+          </ul>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-interview-1-options-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-interview-1-options-light.png" width="1305" height="1278" loading="lazy" alt="The New transcription page: Text chosen, options open with Best quality, 2 people, the words to recognise, and the boxes ticked for the time in each paragraph and the Word document"></picture></div>
+            <figcaption>The options for an interview: two people, times in the text and the Word document.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Press “Transcribe 1 file”</h3>
+          <p>The first time, Homeword downloads the model for the quality you chose. After that it transcribes offline. It needs the internet again only the first time you use the summary or translation.</p>
+          <p>While it works it shows how much time is left, and you can keep using the computer. On a laptop, keep it plugged in with the lid open.</p>
+          <div class="tip"><p>At Balanced quality, an hour of recording in English or Italian takes 6 to 10 minutes: we measured it on a 2020 laptop, using only its processor and not the graphics card. Best quality, many other languages and less powerful PCs take longer. <a href="../#speed">See the measured times</a>.</p></div>
+        </li>
+        <li>
+          <h3>Give the voices a name or a code</h3>
+          <p>Homeword tells the voices apart and calls them Speaker 1 and Speaker 2. In <span class="ui">Who speaks</span> click a name and type the real one, or a code: “Me” and “P1”, for example. It changes in the text and in every file.</p>
+          <ul>
+            <li><strong>A phrase went to the wrong person?</strong> Double-click it and choose who speaks.</li>
+            <li><strong>Homeword didn't find two voices?</strong> Before you correct the text, go back to <span class="ui">New transcription</span>, add the file again, set 2 under <span class="ui">How many people are speaking?</span> and transcribe again.</li>
+          </ul>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-interview-2-transcript-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-interview-2-transcript-light.png" width="1488" height="1065" loading="lazy" alt="The transcript of an interview: questions and answers with their timestamps, the names Me and P1, and the Who speaks panel with each person&#x27;s share of the talking"></picture></div>
+            <figcaption>Who speaks: “Me” and “P1” in place of Speaker 1 and Speaker 2.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Listen and correct</h3>
+          <p>Don't skip this step: even a good transcript can get a name, a number or a “not” wrong.</p>
+          <ul>
+            <li><strong>Click a timestamp</strong> to listen from that point.</li>
+            <li><strong>Can't make out a word?</strong> Slow the playback down, to as little as 0.5×, from the bar at the bottom.</li>
+            <li><strong>Double-click a phrase</strong> to correct it. When you save, the correction goes into every file (text, Word, PDF).</li>
+            <li><strong>Find in the text</strong> (Ctrl+F): if a name is always wrong in the same way, search for it, press <span class="ui">Replace…</span>, type the right one and press <span class="ui">Replace all</span>.</li>
+          </ul>
+          <p>If the interview has to stay anonymous, now is the time to take out <a href="#anonymise">the names people say</a> too.</p>
+        </li>
+        <li>
+          <h3>Find the themes and the quotes</h3>
+          <ul>
+            <li><strong>Summary</strong>: open the <span class="ui">Summary</span> tab, choose <span class="ui">Conversation or interview</span> and press <span class="ui">Make the summary</span>. You get the interview in short, the main questions with their answers, and the main points.</li>
+            <li><strong>Questions</strong>: in the <span class="ui">Questions</span> tab ask, for example, “What do they say about working from home?”. The answer shows the time it was talked about.</li>
+            <li><strong>Across all your interviews</strong>: type a word in <span class="ui">Search the transcriptions</span> and press Enter. You'll find it in every interview, with the time. Use quotation marks to find words side by side.</li>
+            <li><strong>The phrase to quote</strong>: right-click › <span class="ui">Copy the phrase</span>, and note the time. You'll also see it at the top of the window that opens when you double-click the phrase.</li>
+          </ul>
+          <p>The summary is made on your PC and needs at least 8 GB of memory. The first time, Homeword asks before downloading its model, about 3 GB. It tells you how long it will take before it starts: it can take 20–30 minutes for an hour of recording without an NVIDIA card.</p>
+          <figure>
+            <div class="frame"><picture><source srcset="../img/en-interview-3-summary-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/en-interview-3-summary-light.png" width="1398" height="945" loading="lazy" alt="The Summary tab of an interview: the sections In short, Questions and answers and Main points"></picture></div>
+            <figcaption>The “Conversation or interview” summary: the questions with their answers.</figcaption>
+          </figure>
+          <div class="tip"><p>Never quote from the summary or the answers: they can get a detail wrong and don't give the exact words. Take the quote from the transcript, after listening to it again.</p></div>
+        </li>
+        <li>
+          <h3>Export to Word</h3>
+          <p><span class="ui">Export › Open in Word</span>. If you didn't tick Word, open <span class="ui">Export</span> and, under <span class="ui">Also save as</span>, choose <span class="ui">Word document</span> or <span class="ui">PDF</span>: no need to transcribe again.</p>
+          <p>The document has the title, the date and the length, then the text with the name or code in bold each time the speaker changes. If you ticked the time option, each paragraph starts with its timestamp.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="anonymise">Taking names out of an interview</h2>
+      <div class="box">
+        <p>Typing “P1” in <span class="ui">Who speaks</span> only changes the speaker's label. Names said during the interview stay in the text: you take those out yourself.</p>
+        <ol>
+          <li><strong>Set aside a copy</strong> of the document with the real names, in a protected folder, if you need to keep one. Replacements change every file of the transcript.</li>
+          <li><strong>Replace the names</strong>: Ctrl+F, type the name and press <span class="ui">Replace…</span>. Type a code or a description, such as [colleague] or [city], and press <span class="ui">Replace all</span>. Only whole words change (“Ann” doesn't touch “Annabel”), but capitals are ignored: if the name is also an everyday word, like “Will”, correct the phrases one by one. If Homeword then offers to remember the code, ignore it.</li>
+          <li><strong>Read it all again.</strong> Nicknames, misheard names and details such as a job or a home town can identify someone even without the name.</li>
+          <li><strong>Make the summary afterwards.</strong> If you already had one, make it again: it was written from the earlier text. The same goes for translations: they still contain the names, so translate again or delete them.</li>
+        </ol>
+        <p>Check the file names too. The recording still holds the voice and the names that were said: keep it or delete it as you agreed with the person you interviewed.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What stays on your PC</h2>
+      <div class="box">
+        <p>The recording, the transcript, the summary and the answers. Homeword doesn't upload the recording and does all the work on your computer, even without internet once the models are downloaded.</p>
+        <p>The text leaves your PC only if you share it, if you paste it into an assistant such as ChatGPT, or if you choose Google Translate for translations in Settings: in that case it goes to Google.</p>
+        <p>One more thing to check: Homeword saves its files next to the recording or in the folder you choose. If that folder is synced, with OneDrive for example, the files go online that way. For confidential interviews, use a folder that isn't synced.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tips for a recording that transcribes well</h2>
+      <div class="box">
+        <ul>
+          <li>Pick a quiet room: a café ruins more interviews than an old phone does.</li>
+          <li>Put the phone between you, closer to the person answering, in flight mode.</li>
+          <li>Record a one-minute test and listen to it before you start.</li>
+          <li>Let people finish: when you both talk at once, it's harder to tell who said what.</li>
+          <li>Ask the person to write down any difficult names: you'll need them for <span class="ui">Words to recognise</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:20px">Common questions</h2>
+      <details><summary>How long does it take to transcribe an hour-long interview?</summary><p>With Homeword, 6 to 10 minutes in English or Italian, at Balanced quality and using only the processor of a 2020 laptop. Allow time to listen again and correct. By hand it takes several hours.</p></details>
+      <details><summary>Do I have to transcribe the interview word for word?</summary><p>It depends on what you're studying and what your supervisor asks for. If the content matters, a clean transcript is often enough; if the way people speak matters, you need a verbatim one. Homeword gives you a first draft to complete or to tidy up: <a href="#verbatim">read the difference</a>.</p></details>
+      <details><summary>Do interview transcripts go in the appendix?</summary><p>There's no single rule: ask your supervisor. If you need them, export them to Word with a code for each interview and use the same code in your text. Before you attach them, check that the people you interviewed agree and that there are no names left to remove.</p></details>
+      <details><summary>How do I quote from an interview?</summary><p>Listen to the phrase again, correct it if needed and copy it from the transcript. Next to it write the code and the time, for example (P1, 12:34), so you can find it in seconds. The final format depends on the style your course or publication uses.</p></details>
+      <details><summary>Does it work with a group interview?</summary><p>Yes: Homeword tells more than two voices apart too. It works well when voices are different and people speak one at a time. When they overlap it can get confused: double-click a phrase to fix who speaks. For the summary, choose Conversation or interview anyway.</p></details>
+      <details><summary>Can I transcribe an interview held on Zoom, Teams or Meet?</summary><p>Yes. If you have the file, drop it into Homeword. If the interview is still to come and you have consent, you can record it on your PC: your voice stays apart from the other person's. See <a href="../transcribe-teams-zoom-meeting/#record">how to record a call</a>.</p></details>
+      <details><summary>What if the interview is in another language?</summary><p>Homeword recognises the language by itself and writes the text in that language. If you like, it translates it into any of 42 languages, on your PC unless you choose Google Translate. If you quote a translation, check it against the original.</p></details>
+      <details><summary>Does it work on a Mac?</summary><p>No, for now Homeword is for Windows 10 and 11 only.</p></details>
+    </section>
+  </div>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Try Homeword</h2>
+      <p>Free for Windows. Your interviews stay on your PC.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="https://apps.microsoft.com/detail/9PH4PXP30PCT?cid=sito-guide-interview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg>
+          Get it from the Microsoft Store
+        </a>
+        <a class="btn btn-ghost" href="../">See all features</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Homeword</div>
+    <nav>
+      <a href="https://github.com/homewordapp/Homeword-Releases#privacy">Privacy</a>
+      <a href="mailto:homeword.app@outlook.com">Contact</a>
+      <a href="https://x.com/homewordapp">X</a>
+      <a href="https://www.instagram.com/homewordapp/">Instagram</a>
+      <a href="https://www.linkedin.com/company/homewordapp">LinkedIn</a>
+      <a href="https://www.youtube.com/@homewordapp">YouTube</a>
+      <a href="../it/trascrivere-intervista/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

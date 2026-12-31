@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://homewordapp.github.io/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/"/>
@@ -30,45 +30,59 @@
   </url>
   <url>
     <loc>https://homewordapp.github.io/it/trascrivere-vocali-whatsapp/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-vocali-whatsapp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/"/>
   </url>
   <url>
     <loc>https://homewordapp.github.io/transcribe-whatsapp-voice-notes/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-vocali-whatsapp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-whatsapp-voice-notes/"/>
   </url>
   <url>
     <loc>https://homewordapp.github.io/it/registrare-col-telefono/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/record-on-your-phone/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/registrare-col-telefono/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/record-on-your-phone/"/>
   </url>
   <url>
     <loc>https://homewordapp.github.io/record-on-your-phone/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/record-on-your-phone/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/registrare-col-telefono/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/record-on-your-phone/"/>
   </url>
   <url>
     <loc>https://homewordapp.github.io/it/trascrivere-riunione-teams-zoom/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-riunione-teams-zoom/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/"/>
   </url>
   <url>
     <loc>https://homewordapp.github.io/transcribe-teams-zoom-meeting/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-riunione-teams-zoom/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-teams-zoom-meeting/"/>
+  </url>
+  <url>
+    <loc>https://homewordapp.github.io/it/trascrivere-intervista/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-interview/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-intervista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-interview/"/>
+  </url>
+  <url>
+    <loc>https://homewordapp.github.io/transcribe-interview/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://homewordapp.github.io/transcribe-interview/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://homewordapp.github.io/it/trascrivere-intervista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://homewordapp.github.io/transcribe-interview/"/>
   </url>
   <url>
     <loc>https://homewordapp.github.io/macwhisper-for-windows/</loc>
