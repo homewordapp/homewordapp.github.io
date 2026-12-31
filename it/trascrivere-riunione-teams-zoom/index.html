@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="../../img/logo.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Come trascrivere una riunione Teams o Zoom gratis, sul PC">
-<meta property="og:description" content="Dalla registrazione di Teams, Zoom o Meet al testo con chi ha detto cosa, e al riassunto con le decisioni. Gratis, su Windows, senza caricare niente.">
+<meta property="og:description" content="Dalla registrazione di Teams, Zoom o Meet al testo con chi ha detto cosa, e al riassunto con le decisioni. Gratis, su Windows, senza caricare l'audio online.">
 <meta property="og:image" content="https://homewordapp.github.io/img/social-card.png">
 <meta property="og:url" content="https://homewordapp.github.io/it/trascrivere-riunione-teams-zoom/">
 <meta property="og:locale" content="it_IT">
@@ -29,6 +29,8 @@
     --line: #e3e6ef;
     --brand: #2563eb;
     --brand-strong: #1d4ed8;
+    --btn: var(--brand);
+    --btn-hover: var(--brand-strong);
     --brand-soft: #e8efff;
     --hero-from: #1e3fa8;
     --hero-to: #2f6bea;
@@ -43,6 +45,8 @@
       --line: #283048;
       --brand: #5b8cff;
       --brand-strong: #7aa2ff;
+      --btn: #2f6bea;
+      --btn-hover: #2459cf;
       --brand-soft: #1d2a4d;
       --hero-from: #16286b;
       --hero-to: #2350b8;
@@ -83,8 +87,8 @@
     border: 1px solid transparent; transition: transform .1s, background .15s;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--brand); color: #fff; }
-  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-primary { background: var(--btn); color: #fff; }
+  .btn-primary:hover { background: var(--btn-hover); }
   .btn-light { background: #fff; color: #1d3fa6; }
   .btn-light:hover { background: #eef3ff; }
   .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); }
@@ -114,7 +118,7 @@
   ol.guide > li::before {
     content: counter(step);
     position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
-    background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center;
+    background: var(--btn); color: #fff; font-weight: 700; display: grid; place-items: center;
   }
   ol.guide > li:not(:last-child)::after {
     content: ""; position: absolute; left: 19px; top: 48px; bottom: 8px; width: 2px; background: var(--line);
@@ -225,7 +229,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Homeword</a> › Trascrivere una riunione Teams o Zoom</nav>
     <h1>Come trascrivere una riunione Teams o Zoom gratis, sul PC</h1>
     <p class="updated">Aggiornata a dicembre 2026</p>
-    <p class="lead">Hai la registrazione di una riunione Teams, Zoom o Meet? Homeword la trasforma in testo sul tuo PC Windows, con chi ha detto cosa, e ne fa il riassunto con decisioni e cose da fare. Gratis, senza bot nella riunione e senza caricare niente.</p>
+    <p class="lead">Hai la registrazione di una riunione Teams, Zoom o Meet? Homeword la trasforma in testo sul tuo PC Windows, con chi ha detto cosa, e ne fa il riassunto con decisioni e cose da fare. Gratis, senza bot nella riunione e senza caricare l'audio online.</p>
     <ul class="facts">
       <li>Gratis</li>
       <li>Windows 10 e 11</li>
