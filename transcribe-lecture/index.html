@@ -98,6 +98,15 @@
   p.lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--muted); margin: 0 0 22px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
   .facts li { background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  .video { display: flex; gap: 16px; align-items: center; margin: 20px 0 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); transition: border-color .15s; }
+  .video:hover { border-color: var(--brand); }
+  .video:hover .video-title { text-decoration: underline; }
+  .video:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .video img { flex: none; width: 200px; max-width: 40%; border-radius: 10px; }
+  .video-title { display: block; color: var(--brand); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .video-note { display: block; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  @media (max-width: 520px) { .video { gap: 12px; } .video img { width: 128px; } .video-title { font-size: 16px; } .video-note { font-size: 14px; } }
+  @media (max-width: 520px) { .video { flex-direction: column; align-items: stretch; } .video img { width: 100%; max-width: none; } }
 
   section { padding: 44px 0 0; }
   h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
@@ -200,6 +209,10 @@
       <li>No account</li>
       <li>The audio stays on your PC</li>
     </ul>
+    <a class="video" href="https://youtu.be/qX3ZuSgPPZ8">
+      <img src="../img/tutorial-lezione-640.jpg" width="640" height="360" alt="">
+      <div><span class="video-title"><span aria-hidden="true">&#x25B6;&#xFE0E; </span>Watch the video (3&nbsp;minutes)</span><span class="video-note">The same steps as this guide, on YouTube. In Italian, with English subtitles.</span></div>
+    </a>
 
     <section>
       <h2>Before you start</h2>
@@ -229,7 +242,7 @@
           <p>Under <span class="ui">What do you need?</span> choose <span class="ui">Text</span>. Then open <span class="ui">Change</span>:</p>
           <ul>
             <li><strong>Quality</strong>: Homeword marks the one suggested for your PC. <span class="ui">Best</span> makes fewer mistakes but is slower: if you can leave it running (even overnight), pick it.</li>
-            <li><strong>Words to recognise</strong>: type authors' names, acronyms and technical terms from the course, separated by commas. They'll be spelled right more often. A few precise ones work best.</li>
+            <li><strong>Words to recognise</strong>: type authors' names, acronyms and technical terms from the course, separated by commas. They'll be spelled right more often, especially with the <span class="ui">Best</span> quality. A few precise ones work best.</li>
             <li><strong>Also create a Word document (.docx)</strong>: tick it before you transcribe, so the transcript is waiting for you in Word. If you also want a PDF: <span class="ui">Settings › Files and folders › Also export › PDF</span>.</li>
           </ul>
           <figure>

@@ -98,6 +98,15 @@
   p.lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--muted); margin: 0 0 22px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
   .facts li { background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  .video { display: flex; gap: 16px; align-items: center; margin: 20px 0 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); transition: border-color .15s; }
+  .video:hover { border-color: var(--brand); }
+  .video:hover .video-title { text-decoration: underline; }
+  .video:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .video img { flex: none; width: 200px; max-width: 40%; border-radius: 10px; }
+  .video-title { display: block; color: var(--brand); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .video-note { display: block; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  @media (max-width: 520px) { .video { gap: 12px; } .video img { width: 128px; } .video-title { font-size: 16px; } .video-note { font-size: 14px; } }
+  @media (max-width: 520px) { .video { flex-direction: column; align-items: stretch; } .video img { width: 100%; max-width: none; } }
 
   section { padding: 44px 0 0; }
   h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
@@ -200,6 +209,10 @@
       <li>Senza account</li>
       <li>L'audio resta sul PC</li>
     </ul>
+    <a class="video" href="https://youtu.be/qX3ZuSgPPZ8">
+      <img src="../../img/tutorial-lezione-640.jpg" width="640" height="360" alt="">
+      <div><span class="video-title"><span aria-hidden="true">&#x25B6;&#xFE0E; </span>Guarda il video (3&nbsp;minuti)</span><span class="video-note">Gli stessi passi di questa guida, su YouTube. Con sottotitoli.</span></div>
+    </a>
 
     <section>
       <h2>Prima di iniziare</h2>
@@ -229,7 +242,7 @@
           <p>Alla domanda <span class="ui">Cosa ti serve?</span> scegli <span class="ui">Testo</span>. Poi apri <span class="ui">Cambia</span>:</p>
           <ul>
             <li><strong>Qualità</strong>: Homeword segna quella consigliata per il tuo PC. <span class="ui">Massima</span> sbaglia meno ma è più lenta: se puoi lasciarlo lavorare (anche di notte), sceglila.</li>
-            <li><strong>Parole da riconoscere</strong>: scrivi, separati da virgole, i nomi degli autori, le sigle e i termini tecnici della materia. Verranno scritti correttamente più spesso. Meglio pochi e precisi.</li>
+            <li><strong>Parole da riconoscere</strong>: scrivi, separati da virgole, i nomi degli autori, le sigle e i termini tecnici della materia. Verranno scritti correttamente più spesso, soprattutto con la qualità <span class="ui">Massima</span>. Meglio pochi e precisi.</li>
             <li><strong>Crea anche un documento Word (.docx)</strong>: spuntalo prima di trascrivere, così dopo trovi la sbobina in Word. Se vuoi anche il PDF: <span class="ui">Impostazioni › File e cartelle › Esporta anche › PDF</span>.</li>
           </ul>
           <figure>
